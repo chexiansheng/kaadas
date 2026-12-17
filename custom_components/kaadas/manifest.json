@@ -1,0 +1,20 @@
+{
+  "domain": "kaadas",
+  "name": "凯迪仕门锁",
+  "version": "2.1.3",
+  "config_flow": true,
+  "codeowners": [
+    "@chexiansheng"
+  ],
+  "dependencies": [
+    "http",
+    "frontend",
+    "panel_custom",
+    "persistent_notification"
+  ],
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "requirements": [],
+  "documentation": "https://github.com/chexiansheng/kaadas",
+  "issue_tracker": "https://github.com/chexiansheng/kaadas/issues"
+}

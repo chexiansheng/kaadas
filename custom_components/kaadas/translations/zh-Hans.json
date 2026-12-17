@@ -1,0 +1,414 @@
+{
+  "title": "凯迪仕门锁",
+  "config": {
+    "step": {
+      "user": {
+        "title": "连接门锁",
+        "description": "仅在本地接入你有权查看的设备。选择一次授权方式，随后可勾选多把锁。",
+        "menu_options": {
+          "account": "账号登录",
+          "session": "使用已有会话"
+        }
+      },
+      "account": {
+        "title": "登录凯迪仕智能",
+        "description": "密码仅用于此次登录。服务要求图形验证时请本人完成。",
+        "data": {
+          "account": "账号或手机号",
+          "password": "密码",
+          "challenge": "直接显示验证码",
+          "add86": "验证码流程为大陆手机号补充 86",
+          "version": "兼容客户端版本"
+        }
+      },
+      "session": {
+        "title": "使用本人已授权的会话",
+        "data": {
+          "uid": "用户 ID",
+          "token": "会话令牌",
+          "phone": "客户端名称（phoneName）",
+          "agent": "用户代理（User-Agent）"
+        }
+      },
+      "picture": {
+        "title": "身份确认",
+        "description": "![验证码]({image})\n\n[单独查看验证码]({image})，四分钟内有效。",
+        "data": {
+          "answer": "图中字符",
+          "again": "获取另一张图片"
+        }
+      },
+      "choose": {
+        "title": "选择门锁",
+        "description": "识别码末五位用于区分同名设备。未选中的设备将从本集成移除，门锁本身不受影响。",
+        "data": {
+          "selected": "要接入的设备"
+        }
+      }
+    },
+    "error": {
+      "timeout": "验证码已过期，请重新登录。",
+      "cannot_connect": "暂时无法取得登录信息。",
+      "auth": "认证未通过，请核实登录信息和验证码。",
+      "choose_one": "请至少选择一把锁。"
+    },
+    "abort": {
+      "auth": "会话无效，请重新授权。",
+      "empty": "未找到带有独立标识的 Wi-Fi 门锁。",
+      "cannot_connect": "无法取得设备列表，请检查网络和授权。",
+      "wrong_account": "登录账号不同，已保留原有设置。",
+      "changed": "无法验证原设备，已停止更改。",
+      "already_configured": "这个账号已接入。请用重新配置更改设备选择。",
+      "reauth_successful": "已恢复授权。",
+      "reconfigure_successful": "已更新连接和设备。",
+      "keep_lock": "请保留原门锁，避免丢失已有匹配。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "凯迪仕门锁设置",
+        "menu_options": {
+          "device": "按门锁设置",
+          "inventory": "设备列表刷新频率",
+          "headers": "账号共享接口设置",
+          "signin": "重新登录"
+        }
+      },
+      "inventory": {
+        "title": "全账号共用一次设备列表读取",
+        "data": {
+          "inventory": "间隔（秒）"
+        }
+      },
+      "headers": {
+        "title": "账号共享接口设置",
+        "description": "影响此条目下的所有门锁。保存前会检测共享参数。",
+        "data": {
+          "feed": "选择接口"
+        }
+      },
+      "device": {
+        "title": "选择要设置的门锁",
+        "data": {
+          "lock": "门锁"
+        }
+      },
+      "manage": {
+        "title": "凯迪仕门锁设置",
+        "menu_options": {
+          "members": "成员匹配表",
+          "handle": "内门把手识别",
+          "settings": "刷新频率与时区",
+          "notifications": "预警、低电量与抓拍",
+          "connection": "名称与连接设置",
+          "signin": "重新登录原账号"
+        },
+        "description": "门锁标识末五位 · {device}"
+      },
+      "settings": {
+        "title": "刷新频率与时区",
+        "description": "设备信息由同一条目的门锁共用。其他间隔仅影响当前门锁。自动模式下未发现访客能力时会降低查询频率。",
+        "data": {
+          "action": "操作间隔（秒）",
+          "warning": "预警间隔（秒）",
+          "visitor": "访客间隔（秒）",
+          "zone": "事件时区",
+          "visits": "访客发现策略",
+          "inventory": "设备信息间隔（秒，同一条目共用）"
+        }
+      },
+      "handle": {
+        "title": "识别内把手",
+        "data": {
+          "handle": "设备昵称（清空可停用）",
+          "handle_name": "在 HA 中的名称",
+          "substring": "允许部分匹配"
+        }
+      },
+      "members": {
+        "title": "成员管理",
+        "menu_options": {
+          "table": "打开横向匹配表",
+          "individual": "单独添加、编辑或删除",
+          "address": "复制表格地址"
+        }
+      },
+      "member": {
+        "title": "成员规则",
+        "data": {
+          "name": "显示名",
+          "match": "设备返回的昵称",
+          "partial": "允许部分匹配",
+          "feedback": "创建反馈实体",
+          "notify": "成员开锁时提醒",
+          "delete": "移除此人"
+        }
+      },
+      "confirm": {
+        "title": "移除 {name}",
+        "data": {
+          "confirm": "确认删除这条本地规则"
+        }
+      },
+      "connection": {
+        "title": "名称与连接设置",
+        "menu_options": {
+          "signin": "重新登录",
+          "alias": "显示名称",
+          "check": "接口运行状态与检测",
+          "advanced": "高级连接设置"
+        }
+      },
+      "individual": {
+        "title": "本地成员",
+        "description": "这些名称仅用于本地判断开门反馈。",
+        "data": {
+          "member": "选择或新增"
+        }
+      },
+      "table": {
+        "title": "家庭成员列表",
+        "description": "[打开横向成员管理表格]({url})\n\n请在表格中保存全部设置。",
+        "data": {
+          "back": "提交后返回菜单"
+        }
+      },
+      "address": {
+        "title": "成员管理地址",
+        "data": {
+          "url": "复制路径到 HA 地址后"
+        }
+      },
+      "account": {
+        "title": "登录凯迪仕智能",
+        "description": "密码仅用于此次登录。服务要求图形验证时请本人完成。",
+        "data": {
+          "account": "账号或手机号",
+          "password": "密码",
+          "challenge": "直接显示验证码",
+          "add86": "验证码流程为大陆手机号补充 86",
+          "version": "兼容客户端版本"
+        }
+      },
+      "session": {
+        "title": "使用本人已授权的会话",
+        "data": {
+          "uid": "用户 ID",
+          "token": "会话令牌",
+          "phone": "客户端名称（phoneName）",
+          "agent": "用户代理（User-Agent）"
+        }
+      },
+      "picture": {
+        "title": "身份确认",
+        "description": "![验证码]({image})\n\n[单独查看验证码]({image})，四分钟内有效。",
+        "data": {
+          "answer": "图中字符",
+          "again": "获取另一张图片"
+        }
+      },
+      "user": {
+        "title": "重新登录",
+        "description": "请使用原账号。验证通过后保留已选门锁与成员匹配表。",
+        "menu_options": {
+          "account": "账号登录",
+          "session": "使用已有会话"
+        }
+      },
+      "alias": {
+        "title": "显示名称",
+        "description": "仅影响 HA 中的显示。清空后使用设备返回的名称。",
+        "data": {
+          "alias": "在 HA 中显示的名称"
+        }
+      },
+      "notifications": {
+        "title": "预警、低电量与抓拍",
+        "description": "预警开关控制 HA 通知。若已订阅新版事件，建议关闭旧事件兼容以免重复提醒。 新报警立即触发并重新计时。超出有效时间的预警只记录。查询间隔在「刷新频率与时区」中调整。",
+        "data": {
+          "pictures": "启用抓拍",
+          "rotation": "逆时针旋转角度",
+          "threshold": "低电阈值（%）",
+          "low_alert": "低电量时通知",
+          "alerts": "普通预警持久通知",
+          "compat": "同时发送旧版事件名",
+          "alarm_duration": "报警持续时间（秒）",
+          "alarm_window": "报警有效时间（秒）"
+        }
+      },
+      "advanced": {
+        "title": "高级连接设置",
+        "description": "默认共用账号会话。仅在某个接口确实需要不同参数时设置。",
+        "menu_options": {
+          "headers": "账号共享设置 · 四个接口",
+          "local_headers": "仅此门锁 · 操作、访客、预警"
+        }
+      },
+      "check": {
+        "title": "接口运行状态与检测",
+        "description": "{status}\n\n以下检测只读取数据，不改变轮询统计或触发通知。检测全部时也会读取已关闭轮询的访客接口。",
+        "data": {
+          "target": "立即检测"
+        }
+      },
+      "results": {
+        "title": "本次检测结果",
+        "description": "{result}",
+        "data": {
+          "back": "提交后返回运行状态"
+        }
+      },
+      "review": {
+        "title": "保存前检测",
+        "description": "**{scope}** · {change}\n\n{result}\n\n尚未保存。检测失败时保留原配置，重新编辑需再次输入修改内容。",
+        "data": {
+          "action": "下一步"
+        }
+      },
+      "local_headers": {
+        "title": "仅此门锁",
+        "description": "留空的普通字段继承共享设置。绑定列表始终由账号共用。",
+        "data": {
+          "feed": "选择接口"
+        }
+      },
+      "inventory_params": {
+        "title": "绑定列表接口设置",
+        "description": "**{scope}** · {origin}  \n获取已绑定的门锁、设备信息和电量。\n\n{status}\n\n**留空时的默认参数**  \n版本 {version} · 客户端 {client}  \n语言 {language} · 来源 {source}  \n用户代理 {agent}\n\n令牌留空保留原值，其他字段留空恢复继承。提交只做检测，确认后生效。",
+        "data": {
+          "ver": "接口版本",
+          "phoneName": "客户端名称",
+          "User-Agent": "用户代理",
+          "lang": "语言",
+          "reqSource": "请求来源",
+          "token": "独立令牌（留空保留）",
+          "clear_token": "仅清除本层独立令牌，改用上级设置",
+          "reset": "恢复本接口默认设置（含本层令牌）"
+        }
+      },
+      "action_params": {
+        "title": "操作记录接口设置",
+        "description": "**{scope}** · {origin}  \n获取开锁、上锁和成员操作记录。\n\n{status}\n\n**留空时的默认参数**  \n版本 {version} · 客户端 {client}  \n语言 {language} · 来源 {source}  \n用户代理 {agent}\n\n令牌留空保留原值，其他字段留空恢复继承。提交只做检测，确认后生效。",
+        "data": {
+          "ver": "接口版本",
+          "phoneName": "客户端名称",
+          "User-Agent": "用户代理",
+          "lang": "语言",
+          "reqSource": "请求来源",
+          "token": "独立令牌（留空保留）",
+          "clear_token": "仅清除本层独立令牌，改用上级设置",
+          "reset": "恢复本接口默认设置（含本层令牌）"
+        }
+      },
+      "visitor_params": {
+        "title": "门铃访客接口设置",
+        "description": "**{scope}** · {origin}  \n获取按铃、留言与访客抓拍记录。\n\n{status}\n\n**留空时的默认参数**  \n版本 {version} · 客户端 {client}  \n语言 {language} · 来源 {source}  \n用户代理 {agent}\n\n令牌留空保留原值，其他字段留空恢复继承。提交只做检测，确认后生效。",
+        "data": {
+          "ver": "接口版本",
+          "phoneName": "客户端名称",
+          "User-Agent": "用户代理",
+          "lang": "语言",
+          "reqSource": "请求来源",
+          "token": "独立令牌（留空保留）",
+          "clear_token": "仅清除本层独立令牌，改用上级设置",
+          "reset": "恢复本接口默认设置（含本层令牌）"
+        }
+      },
+      "warning_params": {
+        "title": "异常预警接口设置",
+        "description": "**{scope}** · {origin}  \n获取异常预警和相关抓拍记录。\n\n{status}\n\n**留空时的默认参数**  \n版本 {version} · 客户端 {client}  \n语言 {language} · 来源 {source}  \n用户代理 {agent}\n\n令牌留空保留原值，其他字段留空恢复继承。提交只做检测，确认后生效。",
+        "data": {
+          "ver": "接口版本",
+          "phoneName": "客户端名称",
+          "User-Agent": "用户代理",
+          "lang": "语言",
+          "reqSource": "请求来源",
+          "token": "独立令牌（留空保留）",
+          "clear_token": "仅清除本层独立令牌，改用上级设置",
+          "reset": "恢复本接口默认设置（含本层令牌）"
+        }
+      }
+    },
+    "error": {
+      "zone": "请填写有效的时区，例如 Asia/Shanghai。",
+      "conflict": "昵称与内把手或其他成员冲突。",
+      "timeout": "验证码已过期，请重新登录。",
+      "cannot_connect": "暂时无法取得登录信息。",
+      "auth": "认证未通过，请核实登录信息和验证码。",
+      "choose_one": "请至少选择一把锁。"
+    },
+    "abort": {
+      "invalid": "填写项为空或包含无效字符，未保存设置。",
+      "changed": "设置已在别处更改，请重新进入选项。",
+      "auth": "会话无效，请重新授权。",
+      "empty": "未找到带有独立标识的 Wi-Fi 门锁。",
+      "cannot_connect": "无法取得设备列表，请检查网络和授权。",
+      "wrong_account": "登录账号不同，已保留原有设置。",
+      "signed_in": "登录成功。正在重新加载原门锁，成员匹配表已保留。",
+      "unchanged": "已取消，原配置未改变。"
+    }
+  },
+  "entity": {
+    "event": {
+      "evt_action": {
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "unlock": "开锁",
+              "lock": "上锁",
+              "contact_open": "开门",
+              "contact_closed": "关门",
+              "other": "其他"
+            }
+          }
+        }
+      },
+      "evt_warning": {
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "tamper": "防撬",
+              "jam": "锁体异常",
+              "ajar": "门未关好",
+              "contact_error": "门磁异常",
+              "denied": "验证异常",
+              "parcel": "包裹",
+              "intrusion": "入侵检测",
+              "loiter": "逗留",
+              "battery": "低电量",
+              "offline": "离线",
+              "mechanical": "机械钥匙",
+              "armed": "布防异常",
+              "reset": "重置",
+              "other": "其他"
+            }
+          }
+        }
+      },
+      "evt_visitor": {
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "ring": "按铃",
+              "message": "访客留言",
+              "loiter": "逗留",
+              "other": "其他",
+              "guest": "访客到访",
+              "parcel": "包裹"
+            }
+          }
+        }
+      },
+      "evt_ring": {
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "ring": "按铃"
+            }
+          }
+        }
+      }
+    }
+  }
+}

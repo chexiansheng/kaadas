@@ -1,0 +1,414 @@
+{
+  "title": "Kaadas",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect locks",
+        "description": "Select a sign-in method for your own devices. You can select several locks after signing in.",
+        "menu_options": {
+          "account": "Sign in with your account",
+          "session": "Use an existing session"
+        }
+      },
+      "account": {
+        "title": "Sign in",
+        "description": "The password is used only for this sign-in. Complete any verification challenge yourself.",
+        "data": {
+          "account": "Account or phone",
+          "password": "Password",
+          "challenge": "Request an image challenge first",
+          "add86": "Prefix mainland mobile numbers with 86 for the challenge",
+          "version": "Client version"
+        }
+      },
+      "session": {
+        "title": "Authorized session",
+        "data": {
+          "uid": "User ID",
+          "token": "Session token",
+          "phone": "Client name (phoneName)",
+          "agent": "User-Agent"
+        }
+      },
+      "picture": {
+        "title": "Verify your account",
+        "description": "![Verification]({image})\n\n[Open the verification image]({image}). Expires in four minutes.",
+        "data": {
+          "answer": "Characters shown",
+          "again": "Get another image"
+        }
+      },
+      "choose": {
+        "title": "Select locks",
+        "description": "The suffix is a local identifier. Unselected locks are removed from this integration. The locks themselves are unaffected.",
+        "data": {
+          "selected": "Locks"
+        }
+      }
+    },
+    "error": {
+      "timeout": "The challenge expired. Sign in again.",
+      "cannot_connect": "Unable to contact the sign-in service.",
+      "auth": "Sign-in failed. Check the account and verification code.",
+      "choose_one": "Select at least one lock."
+    },
+    "abort": {
+      "auth": "Session invalid. Authorize again.",
+      "empty": "No identifiable Wi-Fi lock found.",
+      "cannot_connect": "Could not load the device list.",
+      "wrong_account": "The account changed. Original settings were kept.",
+      "changed": "Could not verify the previous device selection.",
+      "already_configured": "Account already added. Use Reconfigure to update the selection.",
+      "reauth_successful": "Authorization renewed.",
+      "reconfigure_successful": "Connection updated.",
+      "keep_lock": "Keep the original lock selected."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Kaadas options",
+        "menu_options": {
+          "device": "Lock preferences",
+          "inventory": "Inventory interval",
+          "headers": "Shared request settings",
+          "signin": "Sign in again"
+        }
+      },
+      "inventory": {
+        "title": "Shared account inventory",
+        "data": {
+          "inventory": "Interval (seconds)"
+        }
+      },
+      "headers": {
+        "title": "Shared requests",
+        "description": "Applies to all locks in this entry.",
+        "data": {
+          "feed": "Endpoint"
+        }
+      },
+      "device": {
+        "title": "Select a lock",
+        "data": {
+          "lock": "Lock"
+        }
+      },
+      "manage": {
+        "title": "Kaadas settings",
+        "menu_options": {
+          "members": "Member matches",
+          "handle": "Inside handle",
+          "settings": "Polling and time zone",
+          "notifications": "Alerts, battery and photos",
+          "connection": "Name and connection",
+          "signin": "Reconnect original account"
+        },
+        "description": "Lock ID ending in {device}"
+      },
+      "settings": {
+        "title": "Polling and time zone",
+        "description": "Inventory is shared. Other intervals apply to this lock only.",
+        "data": {
+          "action": "Operation interval (seconds)",
+          "warning": "Alert interval (seconds)",
+          "visitor": "Visitor interval (seconds)",
+          "zone": "Time zone",
+          "visits": "Visitor discovery",
+          "inventory": "Inventory interval (seconds, shared)"
+        }
+      },
+      "handle": {
+        "title": "Inside handle identification",
+        "data": {
+          "handle": "Device nickname (clear to disable)",
+          "handle_name": "Local name",
+          "substring": "Allow substring matching"
+        }
+      },
+      "members": {
+        "title": "Members",
+        "menu_options": {
+          "table": "Open matching table",
+          "individual": "Edit one member",
+          "address": "Copy panel URL"
+        }
+      },
+      "member": {
+        "title": "Member rule",
+        "data": {
+          "name": "Display name",
+          "match": "Nickname from device",
+          "partial": "Match substring",
+          "feedback": "Create feedback entity",
+          "notify": "Notify when opened",
+          "delete": "Remove this member"
+        }
+      },
+      "confirm": {
+        "title": "Remove {name}",
+        "data": {
+          "confirm": "Confirm local removal"
+        }
+      },
+      "connection": {
+        "title": "Name and connection",
+        "menu_options": {
+          "signin": "Sign in again",
+          "alias": "Display name",
+          "check": "Connection status and tests",
+          "advanced": "Advanced connection settings"
+        }
+      },
+      "individual": {
+        "title": "Local members",
+        "description": "These local labels never change door access.",
+        "data": {
+          "member": "Choose or add a member"
+        }
+      },
+      "table": {
+        "title": "Household",
+        "description": "[Open matching table]({url})",
+        "data": {
+          "back": "Return to menu"
+        }
+      },
+      "address": {
+        "title": "Member table",
+        "data": {
+          "url": "Path relative to your HA server"
+        }
+      },
+      "account": {
+        "title": "Sign in",
+        "description": "The password is used only for this sign-in. Complete any verification challenge yourself.",
+        "data": {
+          "account": "Account or phone",
+          "password": "Password",
+          "challenge": "Request an image challenge first",
+          "add86": "Prefix mainland mobile numbers with 86 for the challenge",
+          "version": "Client version"
+        }
+      },
+      "session": {
+        "title": "Authorized session",
+        "data": {
+          "uid": "User ID",
+          "token": "Session token",
+          "phone": "Client name (phoneName)",
+          "agent": "User-Agent"
+        }
+      },
+      "picture": {
+        "title": "Verify your account",
+        "description": "![Verification]({image})\n\n[Open the verification image]({image}). Expires in four minutes.",
+        "data": {
+          "answer": "Characters shown",
+          "again": "Get another image"
+        }
+      },
+      "user": {
+        "title": "Sign in again",
+        "description": "Use the original account. Your locks and member matches will be kept.",
+        "menu_options": {
+          "account": "Sign in with your account",
+          "session": "Use an existing session"
+        }
+      },
+      "alias": {
+        "title": "Display name",
+        "description": "Leave empty to use the reported name.",
+        "data": {
+          "alias": "Local name"
+        }
+      },
+      "notifications": {
+        "title": "Alerts, battery and photos",
+        "description": "Alerts apply locally. Avoid subscribing to duplicate legacy events. Fresh alarms trigger immediately and restart the timer. Adjust polling under refresh settings.",
+        "data": {
+          "pictures": "Enable snapshots",
+          "rotation": "Counterclockwise rotation",
+          "threshold": "Low battery threshold (%)",
+          "low_alert": "Low battery notifications",
+          "alerts": "Ordinary alert notifications",
+          "compat": "Also send legacy events",
+          "alarm_duration": "Alarm duration (seconds)",
+          "alarm_window": "Maximum alarm age (seconds)"
+        }
+      },
+      "advanced": {
+        "title": "Advanced connection settings",
+        "description": "Only specify overrides when needed.",
+        "menu_options": {
+          "headers": "All locks",
+          "local_headers": "This lock only"
+        }
+      },
+      "check": {
+        "title": "Connection status and tests",
+        "description": "{status}\n\nRead only. Testing all includes visitor data even if polling is off.",
+        "data": {
+          "target": "Check now"
+        }
+      },
+      "results": {
+        "title": "Test results",
+        "description": "{result}",
+        "data": {
+          "back": "Return to status"
+        }
+      },
+      "review": {
+        "title": "Check before saving",
+        "description": "{scope} · {change}\n\n{result}\n\nNo settings saved yet. Re-enter changes if editing again.",
+        "data": {
+          "action": "Next"
+        }
+      },
+      "local_headers": {
+        "title": "This lock only",
+        "description": "Blank fields inherit shared settings. Inventory is shared.",
+        "data": {
+          "feed": "Endpoint"
+        }
+      },
+      "inventory_params": {
+        "title": "Inventory request settings",
+        "description": "{scope} · {origin}\n\n{status}\n\nDefaults · {version} · {client} · {language} · {source} · {agent}\n\n A blank token keeps the existing override. Test before confirming.",
+        "data": {
+          "ver": "Protocol version",
+          "phoneName": "Client name",
+          "User-Agent": "User agent",
+          "lang": "Language",
+          "reqSource": "Request source",
+          "token": "Token override (blank keeps current)",
+          "clear_token": "Clear token override",
+          "reset": "Reset this layer, including its token"
+        }
+      },
+      "action_params": {
+        "title": "Actions request settings",
+        "description": "{scope} · {origin}\n\n{status}\n\nDefaults · {version} · {client} · {language} · {source} · {agent}\n\n A blank token keeps the existing override. Test before confirming.",
+        "data": {
+          "ver": "Protocol version",
+          "phoneName": "Client name",
+          "User-Agent": "User agent",
+          "lang": "Language",
+          "reqSource": "Request source",
+          "token": "Token override (blank keeps current)",
+          "clear_token": "Clear token override",
+          "reset": "Reset this layer, including its token"
+        }
+      },
+      "visitor_params": {
+        "title": "Visitors request settings",
+        "description": "{scope} · {origin}\n\n{status}\n\nDefaults · {version} · {client} · {language} · {source} · {agent}\n\n A blank token keeps the existing override. Test before confirming.",
+        "data": {
+          "ver": "Protocol version",
+          "phoneName": "Client name",
+          "User-Agent": "User agent",
+          "lang": "Language",
+          "reqSource": "Request source",
+          "token": "Token override (blank keeps current)",
+          "clear_token": "Clear token override",
+          "reset": "Reset this layer, including its token"
+        }
+      },
+      "warning_params": {
+        "title": "Warnings request settings",
+        "description": "{scope} · {origin}\n\n{status}\n\nDefaults · {version} · {client} · {language} · {source} · {agent}\n\n A blank token keeps the existing override. Test before confirming.",
+        "data": {
+          "ver": "Protocol version",
+          "phoneName": "Client name",
+          "User-Agent": "User agent",
+          "lang": "Language",
+          "reqSource": "Request source",
+          "token": "Token override (blank keeps current)",
+          "clear_token": "Clear token override",
+          "reset": "Reset this layer, including its token"
+        }
+      }
+    },
+    "error": {
+      "zone": "Use a valid time zone such as Asia/Shanghai.",
+      "conflict": "Nickname conflicts with another member or the inside handle.",
+      "timeout": "The challenge expired. Sign in again.",
+      "cannot_connect": "Unable to contact the sign-in service.",
+      "auth": "Sign-in failed. Check the account and verification code.",
+      "choose_one": "Select at least one lock."
+    },
+    "abort": {
+      "invalid": "Empty or invalid values. Settings were not saved.",
+      "changed": "Settings changed in another window. Reopen the options.",
+      "auth": "Session invalid. Authorize again.",
+      "empty": "No identifiable Wi-Fi lock found.",
+      "cannot_connect": "Could not load the device list.",
+      "wrong_account": "The account changed. Original settings were kept.",
+      "signed_in": "Signed in. Reloading your locks with member matches preserved.",
+      "unchanged": "No changes saved."
+    }
+  },
+  "entity": {
+    "event": {
+      "evt_action": {
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "unlock": "unlock",
+              "lock": "lock",
+              "contact_open": "contact_open",
+              "contact_closed": "contact_closed",
+              "other": "other"
+            }
+          }
+        }
+      },
+      "evt_warning": {
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "tamper": "tamper",
+              "jam": "jam",
+              "ajar": "ajar",
+              "contact_error": "contact_error",
+              "denied": "denied",
+              "parcel": "parcel",
+              "intrusion": "intrusion",
+              "loiter": "loiter",
+              "battery": "battery",
+              "offline": "offline",
+              "mechanical": "mechanical",
+              "armed": "armed",
+              "reset": "reset",
+              "other": "other"
+            }
+          }
+        }
+      },
+      "evt_visitor": {
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "ring": "ring",
+              "message": "message",
+              "loiter": "loiter",
+              "other": "other",
+              "guest": "guest",
+              "parcel": "parcel"
+            }
+          }
+        }
+      },
+      "evt_ring": {
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "ring": "ring"
+            }
+          }
+        }
+      }
+    }
+  }
+}
